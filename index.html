@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PC Clean & Upgrade - чистка, ремонт, апгрейд ПК і ноутбуків у Києві. Солом'янський район, Кадетський Гай.">
+  <meta property="og:title" content="PC Clean & Upgrade">
+  <meta property="og:description" content="Чистка, ремонт та апгрейд ПК і ноутбуків у Києві.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clxb.ee/PC_Clean_Upgrade">
+  <meta name="theme-color" content="#070a13">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:image" content="assets/favicon.png">
+  <title>PC Clean & Upgrade</title>
+  <style>
+    :root {
+      --bg: #070a13;
+      --panel: rgba(16, 22, 39, 0.82);
+      --panel-strong: #111827;
+      --text: #f7f9ff;
+      --muted: #a9b3c9;
+      --line: rgba(45, 244, 255, 0.24);
+      --blue: #18a8ff;
+      --lime: #66ffb8;
+      --cyan: #2df4ff;
+      --green: #20f08b;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(24, 168, 255, 0.38), transparent 29rem),
+        radial-gradient(circle at 86% 18%, rgba(32, 240, 139, 0.34), transparent 27rem),
+        radial-gradient(circle at 45% 58%, rgba(45, 244, 255, 0.12), transparent 24rem),
+        linear-gradient(180deg, #070a13 0%, #0b1020 46%, #070a13 100%);
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 82%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(45, 244, 255, 0.12);
+      background:
+        linear-gradient(90deg, rgba(32, 240, 139, 0.08), transparent 34%, rgba(24, 168, 255, 0.08)),
+        rgba(7, 10, 19, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 650;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(45, 244, 255, 0.56);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(24, 168, 255, 0.34), rgba(32, 240, 139, 0.3));
+      box-shadow: 0 0 34px rgba(32, 240, 139, 0.34), 0 0 22px rgba(24, 168, 255, 0.2);
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 9px 11px;
+      border-radius: 8px;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(45, 244, 255, 0.08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-social {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid rgba(102, 255, 184, 0.22);
+      border-radius: 8px;
+      color: #dfffea;
+      background: rgba(32, 240, 139, 0.075);
+      font-weight: 800;
+      white-space: nowrap;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .header-social:hover {
+      border-color: rgba(102, 255, 184, 0.48);
+      background: rgba(32, 240, 139, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 244, 255, 0.68);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32), 0 0 34px rgba(24, 168, 255, 0.2), 0 0 24px rgba(32, 240, 139, 0.14);
+    }
+
+    .btn-primary {
+      border-color: rgba(102, 255, 184, 0.58);
+      background: linear-gradient(135deg, #0799ff, #16e58a);
+      box-shadow: 0 16px 38px rgba(7, 153, 255, 0.32), 0 0 34px rgba(22, 229, 138, 0.24);
+      animation: breathe 3.8s ease-in-out infinite;
+    }
+
+    .btn-ghost {
+      color: #dce8ff;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      scroll-margin-top: 96px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 126px 0 72px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 76px 0 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 18% 34%, rgba(24, 168, 255, 0.28), transparent 28rem),
+        radial-gradient(circle at 76% 42%, rgba(32, 240, 139, 0.24), transparent 26rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 42%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(45, 244, 255, 0.34);
+      border-radius: 999px;
+      color: #c8f7ff;
+      background: rgba(45, 244, 255, 0.12);
+      font-size: 0.92rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid rgba(102, 255, 184, 0.24);
+      border-radius: 999px;
+      color: #dfffea;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(16px);
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 0 24px rgba(32, 240, 139, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 18px;
+      font-size: clamp(2.45rem, 7vw, 5.25rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-proof span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 14px rgba(32, 240, 139, 0.42);
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #d7e2ff;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .device-panel {
+      position: relative;
+      padding: 22px;
+      border: 1px solid rgba(45, 244, 255, 0.22);
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.2), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.18), transparent 32%);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px);
+      transform: perspective(1200px) rotateY(-3deg);
+      transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    }
+
+    .device-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 34%, rgba(102, 255, 184, 0.07));
+      opacity: 0.7;
+    }
+
+    .device-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .device-panel:hover {
+      transform: perspective(1200px) rotateY(0deg) translateY(-5px);
+      border-color: rgba(102, 255, 184, 0.44);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48), 0 0 44px rgba(32, 240, 139, 0.14);
+    }
+
+    .hero-card-kicker {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 7px 10px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .device-panel h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      line-height: 1.08;
+    }
+
+    .device-panel > p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-display {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(45, 244, 255, 0.16);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(45, 244, 255, 0.18), transparent 34%),
+        linear-gradient(180deg, rgba(5, 10, 20, 0.78), rgba(5, 10, 20, 0.42));
+      overflow: hidden;
+    }
+
+    .result-display::before {
+      content: "";
+      position: absolute;
+      inset: 28px 54px;
+      border: 1px solid rgba(102, 255, 184, 0.2);
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(45, 244, 255, 0.12), transparent 48%),
+        rgba(255, 255, 255, 0.035);
+      box-shadow: inset 0 0 40px rgba(45, 244, 255, 0.08), 0 0 46px rgba(32, 240, 139, 0.12);
+    }
+
+    .result-display::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(32, 240, 139, 0.28), transparent 68%);
+      animation: floatGlow 4s ease-in-out infinite;
+    }
+
+    .result-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .result-row:hover {
+      transform: translateX(4px);
+      border-color: rgba(45, 244, 255, 0.34);
+      background: rgba(12, 22, 38, 0.72);
+    }
+
+    .result-row strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .result-row span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .result-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 999px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .work-step,
+    .contact-panel {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+    }
+
+    .trust-showcase,
+    .review-card,
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+    }
+
+    .trust-showcase {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.16), transparent 34%),
+        linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(9, 13, 25, 0.9));
+    }
+
+    .trust-story {
+      display: flex;
+      min-height: 520px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .trust-label {
+      width: max-content;
+      margin-bottom: 20px;
+      padding: 8px 10px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .trust-story h2 {
+      max-width: 560px;
+      margin-bottom: 16px;
+      font-size: clamp(2.15rem, 4.5vw, 3.65rem);
+      line-height: 1;
+    }
+
+    .trust-story p {
+      max-width: 560px;
+      color: #dce8ff;
+      line-height: 1.65;
+    }
+
+    .trust-signals {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .signal-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .signal-dot {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      box-shadow: 0 0 20px rgba(32, 240, 139, 0.12);
+      font-weight: 950;
+    }
+
+    .signal-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .signal-item span {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .trust-cards {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .trust-card-new {
+      position: relative;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .trust-card-new::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--green));
+      opacity: 0.8;
+    }
+
+    .trust-card-new:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 244, 255, 0.42);
+      background: rgba(20, 29, 52, 0.92);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26), 0 0 24px rgba(32, 240, 139, 0.12);
+    }
+
+    .trust-card-new h3 {
+      margin-bottom: 9px;
+      font-size: 1.22rem;
+    }
+
+    .trust-card-new p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .trust-card-new small {
+      display: block;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0;
+      color: var(--lime);
+      font-weight: 850;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pricing-panel {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.1), transparent 34%),
+        var(--panel);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pricing-panel:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 244, 255, 0.36);
+      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.34), 0 0 30px rgba(32, 240, 139, 0.12);
+    }
+
+    .pricing-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .pricing-head h3 {
+      margin-bottom: 4px;
+      font-size: 1.18rem;
+    }
+
+    .pricing-head p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .pricing-code {
+      display: inline-flex;
+      min-width: 76px;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .price-list {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 180ms ease;
+    }
+
+    .price-row:last-child {
+      border-bottom: 0;
+    }
+
+    .price-row:hover {
+      background: rgba(45, 244, 255, 0.055);
+    }
+
+    .price-row strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .price-row span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .price-value {
+      color: var(--cyan);
+      font-size: 1.15rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .pricing-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid rgba(102, 255, 184, 0.22);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(32, 240, 139, 0.055);
+      line-height: 1.55;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #d9e2f7;
+    }
+
+    .check-list span {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .work-flow {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .work-intro {
+      padding: 28px;
+      border: 1px solid rgba(45, 244, 255, 0.18);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(32, 240, 139, 0.2), transparent 34%),
+        rgba(16, 22, 39, 0.82);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+    }
+
+    .work-intro h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+    }
+
+    .work-intro p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .work-note {
+      display: inline-flex;
+      margin-top: 18px;
+      padding: 10px 12px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-weight: 750;
+    }
+
+    .work-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .work-step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .step-icon {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border: 1px solid rgba(45, 244, 255, 0.32);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(24, 168, 255, 0.2), rgba(32, 240, 139, 0.16));
+      box-shadow: 0 0 22px rgba(32, 240, 139, 0.14);
+      font-size: 1.35rem;
+    }
+
+    .work-step h3 {
+      margin-bottom: 6px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .work-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .photo-slider {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 420ms ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) 1fr;
+      gap: 0;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .slide-photo {
+      display: grid;
+      height: 560px;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(24, 168, 255, 0.12), transparent 44%),
+        radial-gradient(circle at 78% 24%, rgba(32, 240, 139, 0.14), transparent 36%),
+        rgba(5, 8, 15, 0.74);
+      color: var(--muted);
+      font-weight: 850;
+      padding: 16px;
+    }
+
+    .slide-photo img {
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: rgba(7, 10, 19, 0.72);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.34);
+      display: block;
+    }
+
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(32, 240, 139, 0.1), transparent 34%),
+        rgba(12, 17, 31, 0.72);
+    }
+
+    .slide-content h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .slide-content p {
+      color: #dce8ff;
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .slide-content span {
+      width: max-content;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .slider-controls {
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 10, 19, 0.72);
+    }
+
+    .slider-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-btn {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 8px;
+      border-color: rgba(102, 255, 184, 0.42);
+      color: var(--lime);
+      background: rgba(5, 12, 22, 0.92);
+      font-size: 1.6rem;
+      line-height: 1;
+      box-shadow: 0 0 22px rgba(32, 240, 139, 0.16);
+    }
+
+    .slider-btn:hover {
+      color: #07110d;
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: var(--lime);
+      box-shadow: 0 0 16px rgba(32, 240, 139, 0.36);
+    }
+
+    .review-card {
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(45, 244, 255, 0.42);
+      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.34), 0 0 34px rgba(32, 240, 139, 0.14);
+    }
+
+    .review-photo {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(135deg, rgba(24, 168, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 78% 24%, rgba(32, 240, 139, 0.18), transparent 36%),
+        rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .review-body {
+      padding: 18px;
+    }
+
+    .review-body h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .review-body p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .review-meta {
+      color: var(--lime);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .review-screens {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .review-screen {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: rgba(16, 22, 39, 0.82);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .review-screen:hover {
+      transform: translateY(-5px);
+      border-color: rgba(45, 244, 255, 0.42);
+      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.34), 0 0 34px rgba(32, 240, 139, 0.14);
+    }
+
+    .review-screen img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: contain;
+      padding: 10px;
+      background: rgba(7, 10, 19, 0.72);
+    }
+
+    .review-screen figcaption {
+      padding: 14px 16px;
+      color: #dce8ff;
+      font-weight: 800;
+    }
+
+    .reviews-more {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(45, 244, 255, 0.22);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.045);
+      line-height: 1.55;
+    }
+
+    .reviews-more a {
+      color: var(--lime);
+      font-weight: 850;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 18px;
+    }
+
+    .faq-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .faq-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(32, 240, 139, 0.22), transparent 35%),
+        radial-gradient(circle at 82% 24%, rgba(24, 168, 255, 0.18), transparent 32%),
+        linear-gradient(180deg, rgba(18, 25, 45, 0.94), rgba(11, 16, 31, 0.9));
+    }
+
+    .contacts {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .contact-row span {
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 244, 255, 0.36);
+      background: rgba(45, 244, 255, 0.07);
+    }
+
+    .social-link strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .social-link span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social-link b {
+      color: var(--lime);
+      font-size: 1.25rem;
+    }
+
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+      padding: 22px;
+      border: 1px solid rgba(45, 244, 255, 0.32);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(45, 244, 255, 0.18), transparent 45%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
+    }
+
+    .map-card strong {
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .map-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .contact-kicker {
+      width: max-content;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      border: 1px solid rgba(102, 255, 184, 0.28);
+      border-radius: 8px;
+      color: var(--lime);
+      background: rgba(32, 240, 139, 0.08);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .site-footer {
+      padding: 30px 0 96px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .floating-actions {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .float-btn {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      min-height: 54px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      pointer-events: auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes breathe {
+      0%,
+      100% {
+        box-shadow: 0 16px 38px rgba(7, 153, 255, 0.32), 0 0 34px rgba(22, 229, 138, 0.24);
+      }
+
+      50% {
+        box-shadow: 0 20px 48px rgba(7, 153, 255, 0.42), 0 0 48px rgba(22, 229, 138, 0.34);
+      }
+    }
+
+    @keyframes floatGlow {
+      0%,
+      100% {
+        transform: translate3d(-18px, 8px, 0) scale(0.92);
+        opacity: 0.72;
+      }
+
+      50% {
+        transform: translate3d(18px, -10px, 0) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-panel,
+      .two-col,
+      .work-flow,
+      .trust-showcase,
+      .slide {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .reviews-grid,
+      .review-screens,
+      .faq-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .slide-content {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: rgba(9, 13, 25, 0.96);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px;
+      }
+
+      .header-telegram {
+        display: none;
+      }
+
+      .header-social {
+        display: none;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .hero {
+        padding: 104px 0 48px;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 13vw, 3.7rem);
+      }
+
+      .lead {
+        font-size: 1.02rem;
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hero-badges {
+        gap: 8px;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .mobile-toggle {
+        width: 44px;
+        min-width: 44px;
+      }
+
+      .floating-actions .float-btn {
+        width: 54px;
+      }
+
+      .slide-photo {
+        height: 430px;
+        padding: 12px;
+      }
+
+      .slide-content {
+        min-height: auto;
+        padding: 22px;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .slider-btn {
+        width: 44px;
+      }
+
+      .price-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .pricing-note {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .device-panel {
+        padding: 14px;
+        border-radius: 12px;
+        transform: none;
+      }
+
+      .device-panel:hover {
+        transform: translateY(-3px);
+      }
+
+      .status-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .result-display {
+        min-height: 190px;
+      }
+
+      .result-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .result-chip {
+        width: max-content;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .services-grid,
+      .reviews-grid,
+      .review-screens,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-screen img {
+        height: 320px;
+      }
+
+      .trust-story {
+        min-height: auto;
+        padding: 22px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .signal-item {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .trust-cards {
+        padding: 12px;
+      }
+
+      .contact-panel {
+        padding: 18px;
+      }
+
+      .contact-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="PC Clean & Upgrade">
+        <span class="brand-mark">PC</span>
+        <span class="brand-text">
+          <span>PC Clean & Upgrade</span>
+          <span class="brand-subtitle">Київ, Солом'янський район</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#prices">Ціни</a>
+        <a href="#about">Про нас</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-social" href="https://www.instagram.com/pc_clean__upgrade/" target="_blank" rel="noopener">Instagram</a>
+        <a class="header-social" href="https://www.tiktok.com/@pccleanupgrade?lang=uk-UA" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn btn-primary header-telegram" href="https://t.me/PCCleanUpgrade" target="_blank" rel="noopener">
+          Telegram
+        </a>
+      </div>
+
+      <button class="btn mobile-toggle" id="mobileToggle" type="button" aria-label="Відкрити меню" aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-badges">
+            <span class="hero-badge">від 400 грн</span>
+          </div>
+          <p class="eyebrow">Солом'янський район, Кадетський Гай</p>
+          <h1>Забудьте про лаги, шум та перегрів</h1>
+          <p class="lead">Ваш ПК або ноутбук знову працює тихо, швидко і стабільно. Без зайвих витрат, без сміття в системі, без незрозумілих “ремонтів”.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacts">Замовити зараз</a>
+            <a class="btn btn-ghost" href="#prices">Дивитись ціни</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Переваги сервісу">
+            <span>Працюємо акуратно</span>
+            <span>Без зайвих витрат</span>
+            <span>Гарантія результату</span>
+          </div>
+
+          <div class="location">📍 м. Київ, Солом'янський район, Кадетський Гай</div>
+        </div>
+
+        <div class="device-panel reveal" aria-label="Що буде після обслуговування">
+          <div class="status-header">
+            <div>
+              <span class="hero-card-kicker">Після сервісу</span>
+              <h2>Техніка відчувається інакше</h2>
+            </div>
+          </div>
+
+          <div class="result-display">
+          </div>
+
+          <div class="result-list">
+            <article class="result-row">
+              <div>
+                <strong>Охолодження дихає</strong>
+                <span>пил прибрано, термоінтерфейс оновлено</span>
+              </div>
+              <div class="result-chip">менше шуму</div>
+            </article>
+            <article class="result-row">
+              <div>
+                <strong>Система реагує швидше</strong>
+                <span>Windows, драйвери або накопичувач без зайвого сміття</span>
+              </div>
+              <div class="result-chip">швидкий старт</div>
+            </article>
+            <article class="result-row">
+              <div>
+                <strong>Робота без сюрпризів</strong>
+                <span>вартість і дії погоджуються до початку сервісу</span>
+              </div>
+              <div class="result-chip">прозоро</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="trust-showcase reveal">
+          <div class="trust-story">
+            <div>
+              <div class="trust-label">Сервіс без цирку</div>
+              <h2>Спочатку зрозуміло. Потім акуратно. Після цього працює.</h2>
+              <p>Нормальний ремонт не має виглядати як лотерея. Ви показуєте проблему, ми пояснюємо варіанти, погоджуємо роботу і не перетворюємо просту чистку на “капітальний ремонт всесвіту”.</p>
+            </div>
+
+            <div class="trust-signals" aria-label="Принципи роботи">
+              <div class="signal-item">
+                <div class="signal-dot">✓</div>
+                <div>
+                  <strong>Вартість до роботи</strong>
+                  <span>Спочатку погоджуємо ціну, потім беремося за ремонт або апгрейд.</span>
+                </div>
+              </div>
+              <div class="signal-item">
+                <div class="signal-dot">✓</div>
+                <div>
+                  <strong>Акуратна розбірка</strong>
+                  <span>Працюємо обережно з корпусом, шлейфами, платами та кріпленнями.</span>
+                </div>
+              </div>
+              <div class="signal-item">
+                <div class="signal-dot">✓</div>
+                <div>
+                  <strong>Без сміття в системі</strong>
+                  <span>Не ставимо зайві програми і не перевантажуємо Windows непотрібним софтом.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust-cards">
+            <article class="trust-card-new">
+              <h3>Коли ноутбук шумить і гріється</h3>
+              <p>Не лякаємо “згорілою платою” з першої хвилини. Дивимось охолодження, пил, термопасту, температури і тільки потім кажемо, що реально потрібно.</p>
+              <small>Чистка, термопаста, перевірка температур</small>
+            </article>
+            <article class="trust-card-new">
+              <h3>Коли комп'ютер став повільним</h3>
+              <p>Розділяємо проблему: система, диск, пам'ять або зайві програми. Не ставимо сміття і не видаляємо важливе без попередження.</p>
+              <small>Windows, SSD, RAM, драйвери</small>
+            </article>
+            <article class="trust-card-new">
+              <h3>Коли потрібен апгрейд</h3>
+              <p>Підбираємо сумісні комплектуючі під задачу, а не “найдорожче, що є”. Для роботи, навчання, ігор або просто щоб ПК перестав дратувати.</p>
+              <small>Відеокарта, SSD, оперативна пам'ять</small>
+            </article>
+            <article class="trust-card-new">
+              <h3>Коли важливі файли</h3>
+              <p>Перед роботами з Windows або накопичувачами уточнюємо, що треба зберегти. Дані не повинні випадково зникати через поспіх.</p>
+              <small>Уточнюємо до роботи, а не після</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading reveal" id="prices">
+          <h2>Послуги та ціни</h2>
+          <p>Основні роботи для ПК та ноутбуків. Остаточну вартість погоджуємо після уточнення стану пристрою.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="pricing-panel reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Чистка та охолодження</h3>
+                <p>Коли пристрій шумить, гріється або вимикається.</p>
+              </div>
+              <span class="pricing-code">CLEAN</span>
+            </div>
+            <ul class="price-list">
+              <li class="price-row">
+                <div><strong>Повна очистка ПК або ноутбука</strong><span>Пил, бруд, корпус, система охолодження</span></div>
+                <div class="price-value">1200 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Заміна термопасти</strong><span>Процесор або відеокарта</span></div>
+                <div class="price-value">400 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Діагностика ПК та ноутбуків</strong><span>Пошук причини шуму, перегріву або збоїв</span></div>
+                <div class="price-value">500 грн</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="pricing-panel reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Апгрейд комплектуючих</h3>
+                <p>Для швидшої роботи, ігор, навчання або офісу.</p>
+              </div>
+              <span class="pricing-code">UPGRADE</span>
+            </div>
+            <ul class="price-list">
+              <li class="price-row">
+                <div><strong>Апгрейд / встановлення відеокарти</strong><span>Монтаж, підключення, базова перевірка</span></div>
+                <div class="price-value">500 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Встановлення SSD / HDD / M.2</strong><span>Диск для системи, файлів або ігор</span></div>
+                <div class="price-value">500 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Встановлення оперативної пам'яті</strong><span>RAM для швидшої роботи системи</span></div>
+                <div class="price-value">500 грн</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="pricing-panel reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Windows та програми</h3>
+                <p>Система, драйвери і потрібні програми під ключ.</p>
+              </div>
+              <span class="pricing-code">SYSTEM</span>
+            </div>
+            <ul class="price-list">
+              <li class="price-row">
+                <div><strong>Windows + Microsoft Office</strong><span>Встановлення та базове налаштування</span></div>
+                <div class="price-value">1600 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Microsoft Office</strong><span>Word, Excel, PowerPoint та інші програми</span></div>
+                <div class="price-value">600 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Драйвера / антивірус</strong><span>Підбір, встановлення, базова перевірка</span></div>
+                <div class="price-value">400 грн</div>
+              </li>
+              <li class="price-row">
+                <div><strong>Adobe Acrobat Pro</strong><span>Для роботи з PDF-документами</span></div>
+                <div class="price-value">600 грн</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="pricing-panel reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Ноутбуки</h3>
+                <p>Окремі роботи для автономності та стабільної роботи.</p>
+              </div>
+              <span class="pricing-code">LAPTOP</span>
+            </div>
+            <ul class="price-list">
+              <li class="price-row">
+                <div><strong>Заміна АКБ</strong><span>Коли ноутбук швидко розряджається або працює тільки від зарядки</span></div>
+                <div class="price-value">800 грн</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pricing-note reveal">
+          <span>Остаточна вартість залежить від стану пристрою та погоджується до початку роботи.</span>
+          <a class="btn btn-primary" href="#contacts">Уточнити вартість</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div class="section-heading reveal">
+          <h2>Коли потрібно звернутись</h2>
+          <p>Якщо техніка стала нестабільною або повільною, краще перевірити її до серйозної поломки.</p>
+        </div>
+
+        <ul class="check-list reveal">
+          <li><span>✓</span> ПК або ноутбук сильно шумить</li>
+          <li><span>✓</span> Пристрій перегрівається</li>
+          <li><span>✓</span> Windows працює повільно</li>
+          <li><span>✓</span> Комп'ютер сам вимикається</li>
+          <li><span>✓</span> Потрібен апгрейд для ігор або роботи</li>
+          <li><span>✓</span> Не вистачає пам'яті або місця на диску</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container work-flow">
+        <div class="work-intro reveal">
+          <h2>Як проходить сервіс</h2>
+          <p>Без зайвих формальностей: швидко розбираємося з проблемою, називаємо чесну вартість і беремося за роботу тільки після погодження.</p>
+          <span class="work-note">Ціна узгоджується до ремонту</span>
+        </div>
+
+        <div class="work-list">
+          <article class="work-step reveal">
+            <div class="step-icon">💬</div>
+            <div>
+              <h3>Зв'язок та короткий опис проблеми</h3>
+              <p>Ви пишете в Telegram або телефонуєте, а ми уточнюємо симптоми та модель пристрою.</p>
+            </div>
+          </article>
+          <article class="work-step reveal">
+            <div class="step-icon">🩺</div>
+            <div>
+              <h3>Діагностика без здогадок</h3>
+              <p>Перевіряємо температуру, накопичувачі, систему охолодження, Windows та комплектуючі.</p>
+            </div>
+          </article>
+          <article class="work-step reveal">
+            <div class="step-icon">₴</div>
+            <div>
+              <h3>Погодження ціни та термінів</h3>
+              <p>Пояснюємо, що саме потрібно зробити, скільки це коштує і коли техніка буде готова.</p>
+            </div>
+          </article>
+          <article class="work-step reveal">
+            <div class="step-icon">✓</div>
+            <div>
+              <h3>Ремонт, перевірка і видача</h3>
+              <p>Виконуємо роботу, тестуємо пристрій після сервісу і повертаємо його у справному стані.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Фото робіт</h2>
+        </div>
+
+        <div class="photo-slider reveal" data-slider>
+          <div class="slider-track">
+            <article class="slide">
+              <div class="slide-photo">
+                <img src="assets/photos/чистка.jpg" alt="Чистка ПК або ноутбука від пилу" width="486" height="727" loading="lazy" decoding="async">
+              </div>
+              <div class="slide-content">
+                <h3>Чистка від пилу</h3>
+                <p>Прибираємо пил і бруд, щоб система охолодження нормально відводила тепло, а пристрій працював тихіше.</p>
+                <span>Чистка</span>
+              </div>
+            </article>
+            <article class="slide">
+              <div class="slide-photo">
+                <img src="assets/photos/термпоста1.jpg" alt="Підготовка до заміни термопасти" width="574" height="746" loading="lazy" decoding="async">
+              </div>
+              <div class="slide-content">
+                <h3>Заміна термопасти</h3>
+                <p>Очищаємо старий термоінтерфейс і наносимо новий, щоб знизити температуру процесора або відеокарти.</p>
+                <span>Охолодження</span>
+              </div>
+            </article>
+            <article class="slide">
+              <div class="slide-photo">
+                <img src="assets/photos/термпоста2.jpg" alt="Заміна термопасти процесора або відеокарти" width="574" height="723" loading="lazy" decoding="async">
+              </div>
+              <div class="slide-content">
+                <h3>Акуратне обслуговування</h3>
+                <p>Працюємо обережно з платами, кріпленнями та шлейфами, щоб сервіс був не тільки швидким, а й безпечним.</p>
+                <span>Сервіс</span>
+              </div>
+            </article>
+            <article class="slide">
+              <div class="slide-photo">
+                <img src="assets/photos/акб.jpg" alt="Заміна акумуляторної батареї ноутбука" width="648" height="855" loading="lazy" decoding="async">
+              </div>
+              <div class="slide-content">
+                <h3>Заміна АКБ</h3>
+                <p>Допомагаємо із заміною акумулятора, коли ноутбук швидко розряджається або працює тільки від зарядки.</p>
+                <span>Ноутбук</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="slider-controls">
+            <div class="slider-buttons">
+              <button class="btn slider-btn" type="button" data-slider-prev aria-label="Попереднє фото">‹</button>
+              <button class="btn slider-btn" type="button" data-slider-next aria-label="Наступне фото">›</button>
+            </div>
+            <div class="slider-dots" aria-label="Перемикач фото"></div>
+          </div>
+        </div>
+
+        <div class="section-heading reveal" style="margin-top: 34px;">
+          <h2>Відгуки клієнтів</h2>
+          <p>Реальні повідомлення після чистки, апгрейду та налаштування техніки.</p>
+        </div>
+
+        <div class="review-screens">
+          <figure class="review-screen reveal">
+            <img src="assets/photos/отзыв1.jpg" alt="Відгук клієнта про сервіс PC Clean & Upgrade" width="484" height="811" loading="lazy" decoding="async">
+            <figcaption>Відгук після сервісу</figcaption>
+          </figure>
+          <figure class="review-screen reveal">
+            <img src="assets/photos/отзыв2.jpg" alt="Відгук клієнта після ремонту або чистки" width="495" height="382" loading="lazy" decoding="async">
+            <figcaption>Повідомлення клієнта</figcaption>
+          </figure>
+          <figure class="review-screen reveal">
+            <img src="assets/photos/отзыв3.jpg" alt="Відгук клієнта про роботу PC Clean & Upgrade" width="482" height="540" loading="lazy" decoding="async">
+            <figcaption>Результат роботи</figcaption>
+          </figure>
+        </div>
+
+        <p class="reviews-more reveal">
+          Більше фото робіт та відгуків можна подивитись в Instagram:
+          <a href="https://www.instagram.com/pc_clean__upgrade/" target="_blank" rel="noopener">@pc_clean__upgrade</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Питання перед зверненням</h2>
+          <p>Коротко про те, що зазвичай цікавить перед ремонтом або апгрейдом.</p>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item reveal">
+            <h3>Чи потрібно одразу приносити пристрій?</h3>
+            <p>Спочатку можна написати в Telegram, описати проблему і надіслати фото або модель пристрою.</p>
+          </article>
+          <article class="faq-item reveal">
+            <h3>Коли буде відома ціна?</h3>
+            <p>Остаточну вартість погоджуємо до початку роботи після уточнення проблеми.</p>
+          </article>
+          <article class="faq-item reveal">
+            <h3>Що брати з ноутбуком?</h3>
+            <p>Краще взяти зарядний пристрій. Якщо проблема з диском або Windows, важливо попередити про потрібні файли.</p>
+          </article>
+          <article class="faq-item reveal">
+            <h3>Де ви знаходитесь?</h3>
+            <p>Київ, Солом'янський район, Кадетський Гай. Деталі зручно узгодити в Telegram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="section-heading">
+              <div class="contact-kicker">Швидкий зв'язок</div>
+              <h2>Зв'яжіться з нами</h2>
+              <p>Найзручніше написати в Telegram або зателефонувати напряму майстру.</p>
+            </div>
+
+            <div class="contacts">
+              <a class="contact-row" href="tel:+380932132420">
+                <span>Даніла</span>
+                <strong>+380 93 213 24 20</strong>
+              </a>
+              <a class="contact-row" href="tel:+380950487276">
+                <span>Дмитро</span>
+                <strong>+380 95 048 72 76</strong>
+              </a>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="https://t.me/PCCleanUpgrade" target="_blank" rel="noopener">Написати в Telegram</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div>
+              <strong>PC Clean & Upgrade</strong>
+              <p>Київ, Солом'янський район, Кадетський Гай</p>
+            </div>
+
+            <div class="social-grid">
+              <a class="social-link" href="https://t.me/PCCleanUpgrade" target="_blank" rel="noopener">
+                <span><strong>Telegram</strong>@PCCleanUpgrade</span>
+                <b>→</b>
+              </a>
+              <a class="social-link" href="https://www.instagram.com/pc_clean__upgrade/" target="_blank" rel="noopener">
+                <span><strong>Instagram</strong>Фото робіт та більше відгуків</span>
+                <b>→</b>
+              </a>
+              <a class="social-link" href="https://www.tiktok.com/@pccleanupgrade?lang=uk-UA" target="_blank" rel="noopener">
+                <span><strong>TikTok</strong>Короткі відео з сервісу</span>
+                <b>→</b>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-actions" aria-label="Швидкі дії">
+    <a class="btn btn-primary float-btn" href="tel:+380932132420" data-call-phone="+380932132420" aria-label="Подзвонити" title="Подзвонити">☎</a>
+    <a class="btn btn-primary float-btn" href="https://t.me/PCCleanUpgrade" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>PC Clean & Upgrade 2026</strong>
+      <span>Київ, Солом'янський район, Кадетський Гай</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector("#mobileToggle");
+    const navLinks = document.querySelector("#navLinks");
+    const revealItems = document.querySelectorAll(".reveal");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelectorAll("[data-call-phone]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.location.href = `tel:${button.dataset.callPhone}`;
+      });
+    });
+
+    document.querySelectorAll("[data-slider]").forEach((slider) => {
+      const track = slider.querySelector(".slider-track");
+      const slides = Array.from(slider.querySelectorAll(".slide"));
+      const prev = slider.querySelector("[data-slider-prev]");
+      const next = slider.querySelector("[data-slider-next]");
+      const dots = slider.querySelector(".slider-dots");
+      let current = 0;
+
+      const setSlide = (index) => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.querySelectorAll(".slider-dot").forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === current);
+        });
+      };
+
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = "slider-dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Показати фото ${index + 1}`);
+        dot.addEventListener("click", () => setSlide(index));
+        dots.appendChild(dot);
+      });
+
+      prev.addEventListener("click", () => setSlide(current - 1));
+      next.addEventListener("click", () => setSlide(current + 1));
+      setSlide(0);
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14
+      });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
