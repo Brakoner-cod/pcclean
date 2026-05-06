@@ -3,15 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PC Clean & Upgrade - чистка, ремонт, апгрейд ПК і ноутбуків у Києві. Солом'янський район, Кадетський Гай.">
-  <meta property="og:title" content="PC Clean & Upgrade">
-  <meta property="og:description" content="Чистка, ремонт та апгрейд ПК і ноутбуків у Києві.">
+  <meta name="description" content="PC Clean & Upgrade - чистка від пилу, заміна термопасти, ремонт, апгрейд ПК і ноутбуків у Києві. Солом'янський район, Кадетський Гай.">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="чистка ПК Київ, чистка ноутбука Київ, заміна термопасти, апгрейд ПК, ремонт ноутбуків, Солом'янський район, Кадетський Гай">
+  <link rel="canonical" href="https://clxb.ee/PC_Clean_Upgrade">
+  <meta property="og:title" content="PC Clean & Upgrade - чистка, ремонт та апгрейд ПК у Києві">
+  <meta property="og:description" content="Чистка від пилу, заміна термопасти, встановлення SSD, RAM, Windows та апгрейд ПК і ноутбуків. Київ, Солом'янський район.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clxb.ee/PC_Clean_Upgrade">
+  <meta property="og:site_name" content="PC Clean & Upgrade">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:image" content="https://clxb.ee/PC_Clean_Upgrade/assets/favicon.png">
+  <meta property="og:image:alt" content="PC Clean & Upgrade - сервіс ПК і ноутбуків у Києві">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PC Clean & Upgrade - сервіс ПК і ноутбуків">
+  <meta name="twitter:description" content="Чистка, ремонт, заміна термопасти та апгрейд ПК і ноутбуків у Києві.">
+  <meta name="twitter:image" content="https://clxb.ee/PC_Clean_Upgrade/assets/favicon.png">
   <meta name="theme-color" content="#070a13">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <meta property="og:image" content="assets/favicon.png">
-  <title>PC Clean & Upgrade</title>
+  <title>PC Clean & Upgrade - чистка, ремонт та апгрейд ПК у Києві</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ComputerRepairService",
+      "name": "PC Clean & Upgrade",
+      "description": "Чистка від пилу, заміна термопасти, ремонт, апгрейд ПК і ноутбуків у Києві.",
+      "url": "https://clxb.ee/PC_Clean_Upgrade",
+      "image": "https://clxb.ee/PC_Clean_Upgrade/assets/favicon.png",
+      "areaServed": {
+        "@type": "City",
+        "name": "Київ"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Київ",
+        "addressRegion": "Солом'янський район",
+        "streetAddress": "Кадетський Гай",
+        "addressCountry": "UA"
+      },
+      "telephone": [
+        "+380932132420",
+        "+380950487276"
+      ],
+      "sameAs": [
+        "https://t.me/PCCleanUpgrade",
+        "https://www.instagram.com/pc_clean__upgrade/",
+        "https://www.tiktok.com/@pccleanupgrade?lang=uk-UA"
+      ],
+      "priceRange": "400-1600 UAH"
+    }
+  </script>
   <style>
     :root {
       --bg: #070a13;
@@ -60,6 +101,71 @@
         linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 54px 54px;
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 82%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, transparent 0 38%, rgba(45, 244, 255, 0.08) 48%, transparent 58%),
+        linear-gradient(245deg, transparent 0 45%, rgba(102, 255, 184, 0.07) 52%, transparent 62%);
+      background-size: 180% 180%, 170% 170%;
+      animation: ambientSweep 18s ease-in-out infinite alternate;
+      opacity: 0.72;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient span {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(102, 255, 184, 0.72);
+      box-shadow: 0 0 18px rgba(102, 255, 184, 0.42), 0 0 34px rgba(45, 244, 255, 0.24);
+      opacity: 0.42;
+      animation: particleDrift 12s linear infinite;
+    }
+
+    .ambient span:nth-child(1) {
+      left: 8%;
+      top: 78%;
+      animation-delay: -2s;
+      animation-duration: 16s;
+    }
+
+    .ambient span:nth-child(2) {
+      left: 24%;
+      top: 28%;
+      width: 5px;
+      height: 5px;
+      animation-delay: -8s;
+      animation-duration: 18s;
+    }
+
+    .ambient span:nth-child(3) {
+      left: 63%;
+      top: 86%;
+      animation-delay: -5s;
+      animation-duration: 14s;
+    }
+
+    .ambient span:nth-child(4) {
+      left: 86%;
+      top: 36%;
+      width: 9px;
+      height: 9px;
+      animation-delay: -11s;
+      animation-duration: 20s;
     }
 
     a {
@@ -122,6 +228,7 @@
       background: linear-gradient(135deg, rgba(24, 168, 255, 0.34), rgba(32, 240, 139, 0.3));
       box-shadow: 0 0 34px rgba(32, 240, 139, 0.34), 0 0 22px rgba(24, 168, 255, 0.2);
       color: var(--cyan);
+      animation: markPulse 4.8s ease-in-out infinite;
     }
 
     .nav-links {
@@ -283,6 +390,11 @@
       font-size: 0.86rem;
       font-weight: 800;
       box-shadow: 0 0 24px rgba(32, 240, 139, 0.08);
+      animation: badgeFloat 5.4s ease-in-out infinite;
+    }
+
+    .hero-badge:nth-child(2) {
+      animation-delay: -1.4s;
     }
 
     h1,
@@ -298,6 +410,13 @@
       font-size: clamp(2.45rem, 7vw, 5.25rem);
       line-height: 0.96;
       letter-spacing: 0;
+      text-wrap: balance;
+      background: linear-gradient(90deg, #ffffff 0%, #dff9ff 42%, #d9ffe9 72%, #ffffff 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleSheen 8s ease-in-out infinite;
     }
 
     .lead {
@@ -363,6 +482,8 @@
       backdrop-filter: blur(22px);
       transform: perspective(1200px) rotateY(-3deg);
       transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+      will-change: transform;
+      animation: panelIdle 7s ease-in-out infinite;
     }
 
     .device-panel::before {
@@ -452,6 +573,91 @@
       border-radius: 50%;
       background: radial-gradient(circle, rgba(32, 240, 139, 0.28), transparent 68%);
       animation: floatGlow 4s ease-in-out infinite;
+    }
+
+    .result-screen {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: min(72%, 280px);
+      aspect-ratio: 16 / 10;
+      padding: 14px;
+      border: 1px solid rgba(45, 244, 255, 0.28);
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(6, 13, 24, 0.92), rgba(8, 18, 30, 0.78)),
+        repeating-linear-gradient(90deg, rgba(45, 244, 255, 0.08) 0 1px, transparent 1px 28px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32), inset 0 0 34px rgba(45, 244, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .result-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(45, 244, 255, 0.16), transparent);
+      transform: translateY(-100%);
+      animation: scanLine 3.6s ease-in-out infinite;
+    }
+
+    .result-bars {
+      display: grid;
+      align-content: end;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      height: 100%;
+    }
+
+    .result-bars span {
+      align-self: end;
+      min-height: 28%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, var(--lime), rgba(24, 168, 255, 0.64));
+      box-shadow: 0 0 18px rgba(32, 240, 139, 0.2);
+      transform-origin: bottom;
+      animation: barLevel 2.6s ease-in-out infinite;
+    }
+
+    .result-bars span:nth-child(1) {
+      height: 42%;
+      animation-delay: -0.3s;
+    }
+
+    .result-bars span:nth-child(2) {
+      height: 68%;
+      animation-delay: -1s;
+    }
+
+    .result-bars span:nth-child(3) {
+      height: 54%;
+      animation-delay: -1.7s;
+    }
+
+    .result-bars span:nth-child(4) {
+      height: 76%;
+      animation-delay: -0.6s;
+    }
+
+    .result-bars span:nth-child(5) {
+      height: 48%;
+      animation-delay: -1.4s;
+    }
+
+    .result-bars span:nth-child(6) {
+      height: 86%;
+      animation-delay: -2.1s;
+    }
+
+    .result-chip {
+      animation: chipGlow 4s ease-in-out infinite;
+    }
+
+    .result-row:nth-child(2) .result-chip {
+      animation-delay: -1.1s;
+    }
+
+    .result-row:nth-child(3) .result-chip {
+      animation-delay: -2.2s;
     }
 
     .result-list {
@@ -641,6 +847,19 @@
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
     }
 
+    .trust-card-new::after,
+    .pricing-panel::after,
+    .review-screen::after,
+    .faq-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 0 36%, rgba(255, 255, 255, 0.11) 48%, transparent 60%);
+      transform: translateX(-120%);
+      transition: transform 620ms ease;
+    }
+
     .trust-card-new::before {
       content: "";
       position: absolute;
@@ -657,6 +876,13 @@
       border-color: rgba(45, 244, 255, 0.42);
       background: rgba(20, 29, 52, 0.92);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26), 0 0 24px rgba(32, 240, 139, 0.12);
+    }
+
+    .trust-card-new:hover::after,
+    .pricing-panel:hover::after,
+    .review-screen:hover::after,
+    .faq-item:hover::after {
+      transform: translateX(120%);
     }
 
     .trust-card-new h3 {
@@ -686,6 +912,7 @@
     }
 
     .pricing-panel {
+      position: relative;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 8px;
@@ -780,6 +1007,12 @@
       font-size: 1.15rem;
       font-weight: 900;
       white-space: nowrap;
+      transition: transform 180ms ease, text-shadow 180ms ease;
+    }
+
+    .price-row:hover .price-value {
+      transform: translateX(-3px);
+      text-shadow: 0 0 18px rgba(45, 244, 255, 0.34);
     }
 
     .pricing-note {
@@ -819,6 +1052,13 @@
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.045);
       color: #d9e2f7;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .check-list li:hover {
+      transform: translateX(5px);
+      border-color: rgba(102, 255, 184, 0.28);
+      background: rgba(32, 240, 139, 0.06);
     }
 
     .check-list span {
@@ -871,12 +1111,20 @@
     }
 
     .work-step {
+      position: relative;
       display: grid;
       grid-template-columns: 54px 1fr;
       gap: 16px;
       align-items: start;
       padding: 18px;
       overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .work-step:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 244, 255, 0.34);
+      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.3), 0 0 28px rgba(32, 240, 139, 0.12);
     }
 
     .step-icon {
@@ -889,6 +1137,19 @@
       background: linear-gradient(135deg, rgba(24, 168, 255, 0.2), rgba(32, 240, 139, 0.16));
       box-shadow: 0 0 22px rgba(32, 240, 139, 0.14);
       font-size: 1.35rem;
+      animation: iconFloat 4.8s ease-in-out infinite;
+    }
+
+    .work-step:nth-child(2) .step-icon {
+      animation-delay: -1s;
+    }
+
+    .work-step:nth-child(3) .step-icon {
+      animation-delay: -2s;
+    }
+
+    .work-step:nth-child(4) .step-icon {
+      animation-delay: -3s;
     }
 
     .work-step h3 {
@@ -918,9 +1179,20 @@
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
     }
 
+    .photo-slider::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(45, 244, 255, 0.18), transparent 16% 84%, rgba(32, 240, 139, 0.16));
+      opacity: 0.34;
+    }
+
     .slider-track {
       display: flex;
-      transition: transform 420ms ease;
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slide {
@@ -954,6 +1226,12 @@
       background: rgba(7, 10, 19, 0.72);
       box-shadow: 0 20px 46px rgba(0, 0, 0, 0.34);
       display: block;
+      transition: transform 520ms ease, filter 520ms ease;
+    }
+
+    .slide:hover .slide-photo img {
+      transform: scale(1.025);
+      filter: saturate(1.08) contrast(1.04);
     }
 
     .slide-content {
@@ -1043,6 +1321,8 @@
     }
 
     .slider-dot.active {
+      width: 26px;
+      border-radius: 999px;
       background: var(--lime);
       box-shadow: 0 0 16px rgba(32, 240, 139, 0.36);
     }
@@ -1100,6 +1380,7 @@
     }
 
     .review-screen {
+      position: relative;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 8px;
@@ -1151,7 +1432,16 @@
     }
 
     .faq-item {
+      position: relative;
       padding: 18px;
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 244, 255, 0.34);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
     }
 
     .faq-item h3 {
@@ -1191,6 +1481,13 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.045);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .contact-row:hover {
+      transform: translateX(4px);
+      border-color: rgba(102, 255, 184, 0.34);
+      background: rgba(32, 240, 139, 0.065);
     }
 
     .contact-row span {
@@ -1253,6 +1550,7 @@
       background:
         linear-gradient(135deg, rgba(45, 244, 255, 0.18), transparent 45%),
         repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
+      animation: mapGlow 6s ease-in-out infinite;
     }
 
     .map-card strong {
@@ -1310,17 +1608,58 @@
       border-radius: 8px;
       font-size: 1.3rem;
       pointer-events: auto;
+      animation: floatAction 4s ease-in-out infinite;
+    }
+
+    .float-btn:nth-child(2) {
+      animation-delay: -1.2s;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 650ms ease, transform 650ms ease;
+      transform: translateY(26px) scale(0.98);
+      transition: opacity 720ms ease, transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .pricing-panel.reveal:nth-child(2),
+    .work-step.reveal:nth-child(2),
+    .review-screen.reveal:nth-child(2),
+    .faq-item.reveal:nth-child(2) {
+      --reveal-delay: 90ms;
+    }
+
+    .pricing-panel.reveal:nth-child(3),
+    .work-step.reveal:nth-child(3),
+    .review-screen.reveal:nth-child(3),
+    .faq-item.reveal:nth-child(3) {
+      --reveal-delay: 180ms;
+    }
+
+    .pricing-panel.reveal:nth-child(4),
+    .work-step.reveal:nth-child(4),
+    .faq-item.reveal:nth-child(4) {
+      --reveal-delay: 270ms;
+    }
+
+    .device-panel.reveal.visible:hover {
+      animation: none;
+      transform: perspective(1200px) rotateY(0deg) translateY(-5px);
+    }
+
+    .pricing-panel.reveal.visible:hover,
+    .review-screen.reveal.visible:hover,
+    .faq-item.reveal.visible:hover {
+      transform: translateY(-5px);
+    }
+
+    .work-step.reveal.visible:hover {
+      transform: translateY(-4px);
     }
 
     @keyframes breathe {
@@ -1331,6 +1670,157 @@
 
       50% {
         box-shadow: 0 20px 48px rgba(7, 153, 255, 0.42), 0 0 48px rgba(22, 229, 138, 0.34);
+      }
+    }
+
+    @keyframes ambientSweep {
+      0% {
+        background-position: 0% 34%, 100% 54%;
+        opacity: 0.5;
+      }
+
+      100% {
+        background-position: 100% 66%, 0% 46%;
+        opacity: 0.82;
+      }
+    }
+
+    @keyframes particleDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.82);
+        opacity: 0;
+      }
+
+      14%,
+      82% {
+        opacity: 0.44;
+      }
+
+      100% {
+        transform: translate3d(46px, -180px, 0) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes markPulse {
+      0%,
+      100% {
+        transform: translateY(0);
+        box-shadow: 0 0 34px rgba(32, 240, 139, 0.34), 0 0 22px rgba(24, 168, 255, 0.2);
+      }
+
+      50% {
+        transform: translateY(-2px);
+        box-shadow: 0 0 42px rgba(32, 240, 139, 0.48), 0 0 30px rgba(24, 168, 255, 0.34);
+      }
+    }
+
+    @keyframes titleSheen {
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes badgeFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes panelIdle {
+      0%,
+      100% {
+        transform: perspective(1200px) rotateY(-3deg) translateY(0);
+      }
+
+      50% {
+        transform: perspective(1200px) rotateY(-2deg) translateY(-6px);
+      }
+    }
+
+    @keyframes scanLine {
+      0% {
+        transform: translateY(-110%);
+        opacity: 0;
+      }
+
+      22%,
+      60% {
+        opacity: 0.82;
+      }
+
+      100% {
+        transform: translateY(110%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes barLevel {
+      0%,
+      100% {
+        transform: scaleY(0.74);
+        opacity: 0.78;
+      }
+
+      50% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes chipGlow {
+      0%,
+      100% {
+        box-shadow: 0 0 0 rgba(32, 240, 139, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 22px rgba(32, 240, 139, 0.2);
+      }
+    }
+
+    @keyframes iconFloat {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-4px) rotate(-2deg);
+      }
+    }
+
+    @keyframes mapGlow {
+      0%,
+      100% {
+        border-color: rgba(45, 244, 255, 0.26);
+        box-shadow: inset 0 0 0 rgba(45, 244, 255, 0);
+      }
+
+      50% {
+        border-color: rgba(102, 255, 184, 0.42);
+        box-shadow: inset 0 0 38px rgba(45, 244, 255, 0.06);
+      }
+    }
+
+    @keyframes floatAction {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
       }
     }
 
@@ -1366,6 +1856,10 @@
 
       .hero {
         min-height: auto;
+      }
+
+      .device-panel {
+        animation: none;
       }
 
       .slide-content {
@@ -1424,11 +1918,6 @@
 
       .hero {
         padding: 104px 0 48px;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
       }
 
       h1 {
@@ -1511,6 +2000,11 @@
         min-height: 190px;
       }
 
+      .result-screen {
+        width: min(82%, 240px);
+        padding: 11px;
+      }
+
       .result-row {
         grid-template-columns: 1fr;
         gap: 10px;
@@ -1564,9 +2058,70 @@
         flex-direction: column;
       }
     }
+
+    @media (max-width: 520px) {
+      body::after,
+      .ambient span:nth-child(n + 3) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 96px;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .location {
+        width: 100%;
+        align-items: flex-start;
+        line-height: 1.35;
+      }
+
+      .result-display::before {
+        inset: 24px 22px;
+      }
+
+      .slider-controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .slider-buttons {
+        justify-content: space-between;
+      }
+
+      .slider-dots {
+        justify-content: center;
+      }
+
+      .floating-actions {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#top" aria-label="PC Clean & Upgrade">
@@ -1634,6 +2189,16 @@
           </div>
 
           <div class="result-display">
+            <div class="result-screen" aria-hidden="true">
+              <div class="result-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
           </div>
 
           <div class="result-list">
@@ -2073,16 +2638,21 @@
     const toggle = document.querySelector("#mobileToggle");
     const navLinks = document.querySelector("#navLinks");
     const revealItems = document.querySelectorAll(".reveal");
+    const devicePanel = document.querySelector(".device-panel");
+    const canAnimatePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     toggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.textContent = isOpen ? "×" : "☰";
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰";
       });
     });
 
@@ -2100,6 +2670,7 @@
       const next = slider.querySelector("[data-slider-next]");
       const dots = slider.querySelector(".slider-dots");
       let current = 0;
+      let autoplay = null;
 
       const setSlide = (index) => {
         current = (index + slides.length) % slides.length;
@@ -2118,10 +2689,42 @@
         dots.appendChild(dot);
       });
 
-      prev.addEventListener("click", () => setSlide(current - 1));
-      next.addEventListener("click", () => setSlide(current + 1));
+      const restartAutoplay = () => {
+        if (prefersReducedMotion) {
+          return;
+        }
+
+        window.clearInterval(autoplay);
+        autoplay = window.setInterval(() => setSlide(current + 1), 5200);
+      };
+
+      prev.addEventListener("click", () => {
+        setSlide(current - 1);
+        restartAutoplay();
+      });
+
+      next.addEventListener("click", () => {
+        setSlide(current + 1);
+        restartAutoplay();
+      });
+
+      slider.addEventListener("mouseenter", () => window.clearInterval(autoplay));
+      slider.addEventListener("mouseleave", restartAutoplay);
       setSlide(0);
+      restartAutoplay();
     });
+
+    if (devicePanel && canAnimatePointer && !prefersReducedMotion) {
+      window.addEventListener("pointermove", (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 10;
+        const y = (event.clientY / window.innerHeight - 0.5) * 8;
+        devicePanel.style.transform = `perspective(1200px) rotateY(${x - 3}deg) rotateX(${-y}deg) translateY(-4px)`;
+      });
+
+      window.addEventListener("pointerleave", () => {
+        devicePanel.style.transform = "";
+      });
+    }
 
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
