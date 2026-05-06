@@ -55,9 +55,9 @@
   </script>
   <style>
     :root {
-      --bg: #070a13;
-      --panel: rgba(16, 22, 39, 0.82);
-      --panel-strong: #111827;
+      --bg: #030711;
+      --panel: rgba(9, 18, 34, 0.76);
+      --panel-strong: #071323;
       --text: #f7f9ff;
       --muted: #a9b3c9;
       --line: rgba(45, 244, 255, 0.24);
@@ -65,7 +65,9 @@
       --lime: #66ffb8;
       --cyan: #2df4ff;
       --green: #20f08b;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --glass: rgba(255, 255, 255, 0.072);
+      --glass-line: rgba(210, 255, 246, 0.14);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
       --radius: 8px;
     }
 
@@ -83,10 +85,11 @@
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 8%, rgba(24, 168, 255, 0.38), transparent 29rem),
-        radial-gradient(circle at 86% 18%, rgba(32, 240, 139, 0.34), transparent 27rem),
-        radial-gradient(circle at 45% 58%, rgba(45, 244, 255, 0.12), transparent 24rem),
-        linear-gradient(180deg, #070a13 0%, #0b1020 46%, #070a13 100%);
+        radial-gradient(circle at 14% -8%, rgba(24, 168, 255, 0.44), transparent 33rem),
+        radial-gradient(circle at 94% 6%, rgba(32, 240, 139, 0.36), transparent 34rem),
+        radial-gradient(circle at 58% 42%, rgba(45, 244, 255, 0.13), transparent 26rem),
+        radial-gradient(circle at 20% 84%, rgba(12, 96, 255, 0.18), transparent 30rem),
+        linear-gradient(180deg, #030711 0%, #07101d 38%, #03120e 70%, #030711 100%);
       letter-spacing: 0;
     }
 
@@ -97,10 +100,12 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 82%);
+        linear-gradient(rgba(120, 232, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(102, 255, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(135deg, transparent 0 47%, rgba(45, 244, 255, 0.09) 48% 49%, transparent 50% 100%),
+        linear-gradient(45deg, transparent 0 46%, rgba(102, 255, 184, 0.065) 47% 48%, transparent 49% 100%);
+      background-size: 64px 64px, 64px 64px, 220px 220px, 260px 260px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.62) 58%, transparent 92%);
     }
 
     body::after {
@@ -110,8 +115,9 @@
       z-index: -1;
       pointer-events: none;
       background:
-        linear-gradient(115deg, transparent 0 38%, rgba(45, 244, 255, 0.08) 48%, transparent 58%),
-        linear-gradient(245deg, transparent 0 45%, rgba(102, 255, 184, 0.07) 52%, transparent 62%);
+        linear-gradient(115deg, transparent 0 38%, rgba(45, 244, 255, 0.13) 48%, transparent 58%),
+        linear-gradient(245deg, transparent 0 45%, rgba(102, 255, 184, 0.11) 52%, transparent 62%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 33rem);
       background-size: 180% 180%, 170% 170%;
       animation: ambientSweep 18s ease-in-out infinite alternate;
       opacity: 0.72;
@@ -125,15 +131,49 @@
       pointer-events: none;
     }
 
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      border: 1px solid rgba(102, 255, 184, 0.14);
+      border-radius: 50%;
+      opacity: 0.46;
+      animation: ambientOrbit 22s linear infinite;
+    }
+
+    .ambient::before {
+      width: min(64vw, 860px);
+      aspect-ratio: 1;
+      right: -18vw;
+      top: 8vh;
+      box-shadow:
+        inset 0 0 70px rgba(45, 244, 255, 0.08),
+        0 0 80px rgba(32, 240, 139, 0.1);
+    }
+
+    .ambient::after {
+      width: min(48vw, 620px);
+      aspect-ratio: 1;
+      left: -16vw;
+      bottom: 2vh;
+      border-color: rgba(45, 244, 255, 0.16);
+      animation-duration: 28s;
+      animation-direction: reverse;
+      box-shadow:
+        inset 0 0 54px rgba(32, 240, 139, 0.08),
+        0 0 74px rgba(45, 244, 255, 0.1);
+    }
+
     .ambient span {
       position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(102, 255, 184, 0.72);
-      box-shadow: 0 0 18px rgba(102, 255, 184, 0.42), 0 0 34px rgba(45, 244, 255, 0.24);
-      opacity: 0.42;
-      animation: particleDrift 12s linear infinite;
+      width: 132px;
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(45, 244, 255, 0.72), rgba(102, 255, 184, 0.58), transparent);
+      box-shadow: 0 0 24px rgba(45, 244, 255, 0.22), 0 0 38px rgba(102, 255, 184, 0.14);
+      opacity: 0.38;
+      animation: particleDrift 13s linear infinite;
     }
 
     .ambient span:nth-child(1) {
@@ -146,8 +186,7 @@
     .ambient span:nth-child(2) {
       left: 24%;
       top: 28%;
-      width: 5px;
-      height: 5px;
+      width: 104px;
       animation-delay: -8s;
       animation-duration: 18s;
     }
@@ -162,10 +201,156 @@
     .ambient span:nth-child(4) {
       left: 86%;
       top: 36%;
-      width: 9px;
-      height: 9px;
       animation-delay: -11s;
       animation-duration: 20s;
+    }
+
+    .ambient span:nth-child(5) {
+      left: 14%;
+      top: 18%;
+      width: 92px;
+      animation-delay: -4s;
+      animation-duration: 22s;
+    }
+
+    .ambient span:nth-child(6) {
+      left: 44%;
+      top: 72%;
+      width: 180px;
+      animation-delay: -13s;
+      animation-duration: 19s;
+    }
+
+    .ambient span:nth-child(7) {
+      left: 76%;
+      top: 76%;
+      width: 116px;
+      animation-delay: -7s;
+      animation-duration: 24s;
+    }
+
+    .ambient span:nth-child(8) {
+      left: 52%;
+      top: 22%;
+      width: 150px;
+      animation-delay: -16s;
+      animation-duration: 18s;
+    }
+
+    .circuit-board,
+    .diagnostic-stream,
+    .photo-texture,
+    .thermal-field,
+    .airflow-field {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .circuit-board {
+      opacity: 0.44;
+      background:
+        linear-gradient(90deg, transparent 0 11px, rgba(45, 244, 255, 0.18) 11px 12px, transparent 12px 96px),
+        linear-gradient(0deg, transparent 0 15px, rgba(102, 255, 184, 0.13) 15px 16px, transparent 16px 112px),
+        linear-gradient(90deg, rgba(45, 244, 255, 0.22), rgba(102, 255, 184, 0.16)) 12% 18% / 18vw 1px no-repeat,
+        linear-gradient(90deg, rgba(102, 255, 184, 0.18), rgba(45, 244, 255, 0.2)) 68% 24% / 22vw 1px no-repeat,
+        linear-gradient(0deg, rgba(45, 244, 255, 0.16), rgba(102, 255, 184, 0.2)) 78% 16% / 1px 24vh no-repeat,
+        linear-gradient(0deg, rgba(102, 255, 184, 0.18), rgba(45, 244, 255, 0.16)) 22% 62% / 1px 28vh no-repeat;
+      mask-image:
+        radial-gradient(circle at 50% 28%, #000 0 44%, transparent 70%),
+        linear-gradient(to bottom, #000, transparent 88%);
+      animation: circuitParallax 36s ease-in-out infinite alternate;
+    }
+
+    .circuit-board::before,
+    .circuit-board::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(210, 255, 246, 0.15);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent),
+        rgba(3, 12, 22, 0.36);
+      box-shadow:
+        inset 0 0 28px rgba(45, 244, 255, 0.06),
+        0 0 42px rgba(32, 240, 139, 0.08);
+    }
+
+    .circuit-board::before {
+      width: min(18vw, 240px);
+      aspect-ratio: 1.55;
+      right: 13vw;
+      top: 20vh;
+    }
+
+    .circuit-board::after {
+      width: min(15vw, 190px);
+      aspect-ratio: 1.15;
+      left: 10vw;
+      bottom: 18vh;
+    }
+
+    .diagnostic-stream {
+      overflow: hidden;
+      opacity: 0.56;
+    }
+
+    .diagnostic-stream span {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(45, 244, 255, 0.92), rgba(102, 255, 184, 0.72), transparent);
+      box-shadow: 0 0 22px rgba(45, 244, 255, 0.26);
+      transform: rotate(var(--r)) scaleX(0);
+      transform-origin: left center;
+      animation: diagnosticPulse var(--d) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+
+    .diagnostic-stream span::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      color: rgba(217, 255, 241, 0.34);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .photo-texture {
+      opacity: 0.22;
+      background:
+        linear-gradient(90deg, rgba(3, 7, 17, 0.76), rgba(3, 7, 17, 0.38) 42%, rgba(3, 7, 17, 0.78)),
+        radial-gradient(circle at 30% 30%, rgba(45, 244, 255, 0.2), transparent 28rem),
+        url("assets/photos/чистка.jpg") 4% 18% / 34vw auto no-repeat,
+        url("assets/photos/термпоста1.jpg") 96% 74% / 32vw auto no-repeat;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 78%);
+    }
+
+    .thermal-field {
+      opacity: 0.34;
+      background:
+        radial-gradient(circle at 70% 26%, rgba(102, 255, 184, 0.24), transparent 14rem),
+        radial-gradient(circle at 76% 34%, rgba(45, 244, 255, 0.2), transparent 9rem),
+        radial-gradient(circle at 62% 72%, rgba(31, 211, 132, 0.18), transparent 16rem),
+        radial-gradient(circle at 30% 58%, rgba(24, 168, 255, 0.18), transparent 18rem);
+      animation: thermalBreathe 18s ease-in-out infinite alternate;
+    }
+
+    .airflow-field {
+      opacity: 0.24;
+      background:
+        repeating-linear-gradient(118deg, transparent 0 28px, rgba(45, 244, 255, 0.13) 29px 30px, transparent 31px 76px),
+        repeating-linear-gradient(122deg, transparent 0 44px, rgba(102, 255, 184, 0.1) 45px 46px, transparent 47px 112px);
+      mask-image: linear-gradient(90deg, transparent, #000 22% 72%, transparent);
+      animation: airflowMove 28s linear infinite;
     }
 
     a {
@@ -184,11 +369,12 @@
       left: 0;
       right: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(45, 244, 255, 0.12);
+      border-bottom: 1px solid rgba(210, 255, 246, 0.13);
       background:
-        linear-gradient(90deg, rgba(32, 240, 139, 0.08), transparent 34%, rgba(24, 168, 255, 0.08)),
-        rgba(7, 10, 19, 0.86);
-      backdrop-filter: blur(18px);
+        linear-gradient(90deg, rgba(32, 240, 139, 0.1), transparent 34%, rgba(24, 168, 255, 0.11)),
+        rgba(3, 7, 17, 0.78);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.26);
+      backdrop-filter: blur(14px) saturate(1.08);
     }
 
     .nav {
@@ -220,14 +406,16 @@
 
     .brand-mark {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       place-items: center;
-      border: 1px solid rgba(45, 244, 255, 0.56);
+      border: 1px solid rgba(210, 255, 246, 0.34);
       border-radius: 8px;
-      background: linear-gradient(135deg, rgba(24, 168, 255, 0.34), rgba(32, 240, 139, 0.3));
-      box-shadow: 0 0 34px rgba(32, 240, 139, 0.34), 0 0 22px rgba(24, 168, 255, 0.2);
-      color: var(--cyan);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 38%),
+        linear-gradient(135deg, rgba(24, 168, 255, 0.48), rgba(32, 240, 139, 0.4));
+      box-shadow: 0 0 34px rgba(32, 240, 139, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      color: #f6fffb;
       animation: markPulse 4.8s ease-in-out infinite;
     }
 
@@ -236,11 +424,13 @@
       align-items: center;
       gap: 6px;
       padding: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.045);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.032));
       color: var(--muted);
       font-size: 0.95rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .nav-links a {
@@ -265,10 +455,11 @@
       align-items: center;
       min-height: 46px;
       padding: 0 14px;
-      border: 1px solid rgba(102, 255, 184, 0.22);
+      border: 1px solid rgba(102, 255, 184, 0.3);
       border-radius: 8px;
       color: #dfffea;
-      background: rgba(32, 240, 139, 0.075);
+      background:
+        linear-gradient(180deg, rgba(102, 255, 184, 0.12), rgba(32, 240, 139, 0.055));
       font-weight: 800;
       white-space: nowrap;
       transition: border-color 180ms ease, background 180ms ease;
@@ -286,10 +477,11 @@
       gap: 9px;
       min-height: 46px;
       padding: 0 18px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(210, 255, 246, 0.16);
       border-radius: 8px;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
       font-weight: 700;
       cursor: pointer;
@@ -304,9 +496,14 @@
     }
 
     .btn-primary {
-      border-color: rgba(102, 255, 184, 0.58);
-      background: linear-gradient(135deg, #0799ff, #16e58a);
-      box-shadow: 0 16px 38px rgba(7, 153, 255, 0.32), 0 0 34px rgba(22, 229, 138, 0.24);
+      border-color: rgba(210, 255, 246, 0.38);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 28%),
+        linear-gradient(135deg, #049dff, #18e78f 72%, #79ffd0);
+      box-shadow:
+        0 16px 38px rgba(7, 153, 255, 0.32),
+        0 0 34px rgba(22, 229, 138, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
       animation: breathe 3.8s ease-in-out infinite;
     }
 
@@ -344,9 +541,31 @@
       inset: 76px 0 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 18% 34%, rgba(24, 168, 255, 0.28), transparent 28rem),
-        radial-gradient(circle at 76% 42%, rgba(32, 240, 139, 0.24), transparent 26rem),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 42%);
+        linear-gradient(90deg, rgba(45, 244, 255, 0.16) 1px, transparent 1px) 50% 50% / 120px 120px,
+        linear-gradient(rgba(102, 255, 184, 0.1) 1px, transparent 1px) 50% 50% / 120px 120px,
+        radial-gradient(circle at 18% 34%, rgba(24, 168, 255, 0.3), transparent 28rem),
+        radial-gradient(circle at 76% 42%, rgba(32, 240, 139, 0.27), transparent 26rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 42%);
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      z-index: -1;
+      width: min(1120px, 92vw);
+      height: min(560px, 54vw);
+      border: 1px solid rgba(102, 255, 184, 0.12);
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(from 18deg, rgba(45, 244, 255, 0.14) 0 1deg, transparent 1deg 14deg),
+        radial-gradient(circle, transparent 52%, rgba(45, 244, 255, 0.08) 53%, transparent 56%);
+      transform: translate(-50%, -50%) rotate(-8deg);
+      opacity: 0.46;
+      animation: orbitalGlow 26s linear infinite;
       pointer-events: none;
     }
 
@@ -386,7 +605,7 @@
       border-radius: 999px;
       color: #dfffea;
       background: rgba(255, 255, 255, 0.055);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(8px);
       font-size: 0.86rem;
       font-weight: 800;
       box-shadow: 0 0 24px rgba(32, 240, 139, 0.08);
@@ -472,14 +691,15 @@
     .device-panel {
       position: relative;
       padding: 22px;
-      border: 1px solid rgba(45, 244, 255, 0.22);
-      border-radius: 14px;
+      border: 1px solid rgba(210, 255, 246, 0.18);
+      border-radius: 16px;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
-        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.2), transparent 34%),
-        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.18), transparent 32%);
+        linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035) 48%, rgba(102, 255, 184, 0.055)),
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.24), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.22), transparent 32%),
+        rgba(4, 10, 20, 0.74);
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(22px);
+      backdrop-filter: blur(14px) saturate(1.08);
       transform: perspective(1200px) rotateY(-3deg);
       transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
       will-change: transform;
@@ -494,6 +714,20 @@
       pointer-events: none;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 34%, rgba(102, 255, 184, 0.07));
       opacity: 0.7;
+    }
+
+    .device-panel::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(45, 244, 255, 0.09);
+      border-radius: 12px;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(45, 244, 255, 0.12) 1px, transparent 1px) 0 0 / 42px 42px,
+        linear-gradient(rgba(102, 255, 184, 0.08) 1px, transparent 1px) 0 0 / 42px 42px;
+      mask-image: linear-gradient(135deg, #000, transparent 62%);
+      opacity: 0.48;
     }
 
     .device-panel > * {
@@ -729,19 +963,25 @@
 
     .work-step,
     .contact-panel {
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-line);
       border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026)),
+        var(--panel);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
     }
 
     .trust-showcase,
     .review-card,
     .faq-item {
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-line);
       border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026)),
+        var(--panel);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
     }
 
     .trust-showcase {
@@ -751,9 +991,11 @@
       gap: 0;
       overflow: hidden;
       background:
-        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.18), transparent 34%),
-        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.16), transparent 34%),
-        linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(9, 13, 25, 0.9));
+        linear-gradient(90deg, rgba(45, 244, 255, 0.06) 1px, transparent 1px) 0 0 / 52px 52px,
+        linear-gradient(rgba(102, 255, 184, 0.04) 1px, transparent 1px) 0 0 / 52px 52px,
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.19), transparent 34%),
+        linear-gradient(180deg, rgba(11, 22, 39, 0.94), rgba(5, 12, 24, 0.9));
     }
 
     .trust-story {
@@ -840,9 +1082,11 @@
     .trust-card-new {
       position: relative;
       padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(210, 255, 246, 0.12);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.045);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+        rgba(3, 10, 20, 0.42);
       overflow: hidden;
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
     }
@@ -917,9 +1161,12 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 8px;
       background:
-        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.1), transparent 34%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+        radial-gradient(circle at 100% 0%, rgba(45, 244, 255, 0.14), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(32, 240, 139, 0.095), transparent 30%),
         var(--panel);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
       transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
 
@@ -936,7 +1183,9 @@
       gap: 14px;
       padding: 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.035);
+      background:
+        linear-gradient(90deg, rgba(45, 244, 255, 0.09), transparent 42%, rgba(102, 255, 184, 0.07)),
+        rgba(255, 255, 255, 0.035);
     }
 
     .pricing-head h3 {
@@ -1025,7 +1274,10 @@
       border: 1px solid rgba(102, 255, 184, 0.22);
       border-radius: 8px;
       color: var(--muted);
-      background: rgba(32, 240, 139, 0.055);
+      background:
+        linear-gradient(90deg, rgba(32, 240, 139, 0.11), rgba(45, 244, 255, 0.055)),
+        rgba(255, 255, 255, 0.035);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
       line-height: 1.55;
     }
 
@@ -1078,9 +1330,11 @@
       border: 1px solid rgba(45, 244, 255, 0.18);
       border-radius: 8px;
       background:
+        linear-gradient(90deg, rgba(45, 244, 255, 0.055) 1px, transparent 1px) 0 0 / 46px 46px,
+        linear-gradient(rgba(102, 255, 184, 0.045) 1px, transparent 1px) 0 0 / 46px 46px,
         radial-gradient(circle at 100% 0%, rgba(32, 240, 139, 0.2), transparent 34%),
         rgba(16, 22, 39, 0.82);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .work-intro h2 {
@@ -1173,10 +1427,13 @@
     .photo-slider {
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-line);
       border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026)),
+        var(--panel);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
     }
 
     .photo-slider::before {
@@ -1461,9 +1718,11 @@
       gap: 26px;
       padding: 28px;
       background:
-        linear-gradient(135deg, rgba(32, 240, 139, 0.22), transparent 35%),
-        radial-gradient(circle at 82% 24%, rgba(24, 168, 255, 0.18), transparent 32%),
-        linear-gradient(180deg, rgba(18, 25, 45, 0.94), rgba(11, 16, 31, 0.9));
+        linear-gradient(90deg, rgba(45, 244, 255, 0.055) 1px, transparent 1px) 0 0 / 50px 50px,
+        linear-gradient(rgba(102, 255, 184, 0.045) 1px, transparent 1px) 0 0 / 50px 50px,
+        linear-gradient(135deg, rgba(32, 240, 139, 0.24), transparent 35%),
+        radial-gradient(circle at 82% 24%, rgba(24, 168, 255, 0.21), transparent 32%),
+        linear-gradient(180deg, rgba(10, 22, 39, 0.94), rgba(5, 12, 24, 0.9));
     }
 
     .contacts {
@@ -1548,8 +1807,10 @@
       border: 1px solid rgba(45, 244, 255, 0.32);
       border-radius: 8px;
       background:
-        linear-gradient(135deg, rgba(45, 244, 255, 0.18), transparent 45%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
+        radial-gradient(circle at 70% 30%, rgba(102, 255, 184, 0.16), transparent 30%),
+        linear-gradient(135deg, rgba(45, 244, 255, 0.2), transparent 45%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 14px),
+        rgba(3, 10, 20, 0.38);
       animation: mapGlow 6s ease-in-out infinite;
     }
 
@@ -1687,7 +1948,7 @@
 
     @keyframes particleDrift {
       0% {
-        transform: translate3d(0, 0, 0) scale(0.82);
+        transform: translate3d(-40px, 50px, 0) rotate(-18deg) scaleX(0.55);
         opacity: 0;
       }
 
@@ -1697,8 +1958,97 @@
       }
 
       100% {
-        transform: translate3d(46px, -180px, 0) scale(1.25);
+        transform: translate3d(86px, -210px, 0) rotate(-18deg) scaleX(1.08);
         opacity: 0;
+      }
+    }
+
+    @keyframes orbitalGlow {
+      0% {
+        transform: translate(-50%, -50%) rotate(-8deg);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(352deg);
+      }
+    }
+
+    @keyframes ambientOrbit {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(180deg) scale(1.03);
+      }
+
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes circuitParallax {
+      0% {
+        background-position:
+          0 0,
+          0 0,
+          12% 18%,
+          68% 24%,
+          78% 16%,
+          22% 62%;
+      }
+
+      100% {
+        background-position:
+          26px -18px,
+          -22px 18px,
+          14% 17%,
+          66% 25%,
+          79% 18%,
+          21% 60%;
+      }
+    }
+
+    @keyframes diagnosticPulse {
+      0% {
+        transform: rotate(var(--r)) scaleX(0);
+        opacity: 0;
+      }
+
+      16% {
+        opacity: 0.9;
+      }
+
+      54% {
+        transform: rotate(var(--r)) scaleX(1);
+        opacity: 0.72;
+      }
+
+      100% {
+        transform: rotate(var(--r)) scaleX(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes thermalBreathe {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+        opacity: 0.36;
+      }
+
+      100% {
+        transform: scale(1.06) translate3d(-18px, 12px, 0);
+        opacity: 0.52;
+      }
+    }
+
+    @keyframes airflowMove {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+
+      100% {
+        background-position: 260px -180px, 180px -130px;
       }
     }
 
@@ -1862,6 +2212,14 @@
         animation: none;
       }
 
+      .diagnostic-stream {
+        opacity: 0.34;
+      }
+
+      .diagnostic-stream span::after {
+        display: none;
+      }
+
       .slide-content {
         border-left: 0;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1914,6 +2272,59 @@
 
       .brand-subtitle {
         display: none;
+      }
+
+      body::after,
+      .ambient::before,
+      .ambient::after,
+      .hero::after,
+      .diagnostic-stream {
+        display: none;
+      }
+
+      .site-header,
+      .device-panel,
+      .pricing-panel,
+      .photo-slider,
+      .trust-showcase,
+      .review-screen,
+      .faq-item,
+      .contact-panel,
+      .work-step {
+        backdrop-filter: none;
+      }
+
+      .photo-texture {
+        opacity: 0.12;
+        background:
+          linear-gradient(180deg, rgba(3, 7, 17, 0.62), rgba(3, 7, 17, 0.88)),
+          url("assets/photos/чистка.jpg") 50% 4% / 145vw auto no-repeat;
+        mask-image: linear-gradient(to bottom, #000, transparent 62%);
+      }
+
+      .thermal-field {
+        opacity: 0.24;
+        animation: none;
+      }
+
+      .circuit-board {
+        opacity: 0.22;
+        animation: none;
+        background:
+          linear-gradient(90deg, transparent 0 15px, rgba(45, 244, 255, 0.16) 15px 16px, transparent 16px 112px),
+          linear-gradient(0deg, transparent 0 21px, rgba(102, 255, 184, 0.12) 21px 22px, transparent 22px 124px),
+          linear-gradient(90deg, rgba(45, 244, 255, 0.2), rgba(102, 255, 184, 0.14)) 10% 22% / 68vw 1px no-repeat,
+          linear-gradient(0deg, rgba(102, 255, 184, 0.16), rgba(45, 244, 255, 0.14)) 78% 14% / 1px 34vh no-repeat;
+      }
+
+      .circuit-board::before,
+      .circuit-board::after {
+        display: none;
+      }
+
+      .airflow-field {
+        opacity: 0.13;
+        animation: none;
       }
 
       .hero {
@@ -2060,8 +2471,7 @@
     }
 
     @media (max-width: 520px) {
-      body::after,
-      .ambient span:nth-child(n + 3) {
+      .ambient span:nth-child(n + 4) {
         display: none;
       }
 
@@ -2120,6 +2530,21 @@
     <span></span>
     <span></span>
     <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="photo-texture" aria-hidden="true"></div>
+  <div class="thermal-field" aria-hidden="true"></div>
+  <div class="circuit-board" aria-hidden="true"></div>
+  <div class="airflow-field" aria-hidden="true"></div>
+  <div class="diagnostic-stream" aria-hidden="true">
+    <span data-label="CPU TEMP" style="--x: 9%; --y: 25%; --w: 260px; --r: 0deg; --d: 7.5s; --delay: -1.2s;"></span>
+    <span data-label="SSD OK" style="--x: 66%; --y: 18%; --w: 210px; --r: 90deg; --d: 8.8s; --delay: -4s;"></span>
+    <span data-label="FAN CLEAN" style="--x: 54%; --y: 57%; --w: 300px; --r: -12deg; --d: 9.4s; --delay: -6.1s;"></span>
+    <span data-label="RAM TEST" style="--x: 18%; --y: 71%; --w: 230px; --r: 0deg; --d: 8.1s; --delay: -2.7s;"></span>
+    <span data-label="AIRFLOW" style="--x: 72%; --y: 77%; --w: 280px; --r: -28deg; --d: 10s; --delay: -7.3s;"></span>
   </div>
 
   <header class="site-header">
